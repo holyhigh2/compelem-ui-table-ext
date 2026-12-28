@@ -1,0 +1,79 @@
+{
+  "name": "compelem-ui-table-ext",
+  "version": "0.1.1",
+  "description": "Table data extensions for compelem-ui's ce-table — Excel export and ECharts",
+  "keywords": [
+    "compelem",
+    "compelem-ui",
+    "ce-table",
+    "excel",
+    "xlsx",
+    "charts",
+    "export",
+    "web components"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.es.js",
+  "module": "./dist/index.es.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.es.js"
+    },
+    "./excel": {
+      "types": "./dist/excel.d.ts",
+      "import": "./dist/excel.es.js"
+    },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "import": "./dist/charts.es.js"
+    },
+    "./table-api": {
+      "types": "./dist/table-api.d.ts",
+      "import": "./dist/table-api.es.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "peerDependencies": {
+    "compelem-ui": ">=0.6.0",
+    "echarts": ">=5.0.0",
+    "exceljs": ">=4.4.0",
+    "uiik": ">=1.5.0"
+  },
+  "peerDependenciesMeta": {
+    "compelem-ui": {
+      "optional": true
+    },
+    "echarts": {
+      "optional": true
+    },
+    "exceljs": {
+      "optional": true
+    },
+    "uiik": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "echarts": "^5.6.0",
+    "exceljs": "^4.4.0",
+    "jsdom": "^25.0.1",
+    "typescript": "~5.5.4",
+    "uiik": "^1.5.1",
+    "vite": "^5.4.2",
+    "vite-plugin-dts": "^4.2.1",
+    "vitest": "^2.1.9"
+  }
+}
