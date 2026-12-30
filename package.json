@@ -1,6 +1,6 @@
 {
   "name": "compelem-ui-table-ext",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Table data extensions for compelem-ui's ce-table — Excel export and ECharts",
   "keywords": [
     "compelem",
@@ -20,7 +20,10 @@
   "files": [
     "dist"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "**/excel-auto.es.js",
+    "**/excel-auto.ts"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -29,6 +32,10 @@
     "./excel": {
       "types": "./dist/excel.d.ts",
       "import": "./dist/excel.es.js"
+    },
+    "./excel/auto": {
+      "types": "./dist/excel-auto.d.ts",
+      "import": "./dist/excel-auto.es.js"
     },
     "./charts": {
       "types": "./dist/charts.d.ts",
@@ -67,6 +74,7 @@
     }
   },
   "devDependencies": {
+    "compelem-ui": "^0.6.5",
     "echarts": "^5.6.0",
     "exceljs": "^4.4.0",
     "jsdom": "^25.0.1",

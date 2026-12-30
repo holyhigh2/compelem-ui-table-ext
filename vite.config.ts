@@ -13,6 +13,7 @@ export default defineConfig({
       entry: {
         index: 'src/index.ts',
         excel: 'src/excel.ts',
+        'excel-auto': 'src/excel-auto.ts',
         charts: 'src/charts.ts',
         'table-api': 'src/table-api.ts'
       },
@@ -20,7 +21,8 @@ export default defineConfig({
       fileName: (_format, entryName) => `${entryName}.es.js`
     },
     rollupOptions: {
-      external: ['compelem-ui', 'echarts', 'exceljs', 'uiik']
+      // 含子路径（如 `compelem-ui/icons/ExportFile`）：图标由主库提供，不复制进本包产物
+      external: [/^compelem-ui(\/.*)?$/, 'echarts', 'exceljs', 'uiik']
     },
     sourcemap: true
   },

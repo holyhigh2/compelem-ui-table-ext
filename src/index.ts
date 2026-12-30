@@ -1,4 +1,7 @@
 export { exportTableExcel, type ExportTableExcelOptions } from "./excel";
+// 注意：installTableExcelButton 不在主入口导出 —— 它依赖 compelem-ui 的图标子路径
+// （compelem-ui/icons/ExportFile，会加载 compelem 运行时），只从 `compelem-ui-table-ext/excel/auto`
+// 导出，保证主导出（含 excel 纯导出 API）在 Node / 无 DOM 环境也能安全 import。
 export {
   buildChartOption,
   defaultChartFields,
